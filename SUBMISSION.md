@@ -6,7 +6,7 @@
 
 **GitHub Repository Link** — [AJ1312/yubi-challenge-bond-pricing](https://github.com/AJ1312/yubi-challenge-bond-pricing)
 
-**Target Commit Hash** — [View the tested submission commit](https://github.com/AJ1312/yubi-challenge-bond-pricing/commit/submission-v1)
+**Target Commit Hash** — [`cd9dce01b8000621420c22709c9ea79f9b41edb4`](https://github.com/AJ1312/yubi-challenge-bond-pricing/commit/cd9dce01b8000621420c22709c9ea79f9b41edb4)
 
 ## 1. Problem definition
 
