@@ -1,58 +1,160 @@
 {
-  "source": "QuantLib 1.40 / DiscountingBondEngine",
-  "input": {
-    "bond": {
-      "id": "AVR-31",
-      "name": "Averi Infrastructure",
-      "currency": "INR",
-      "face": "1000000",
-      "coupon_pct": "7.25",
-      "issue": "2024-09-30",
-      "maturity": "2031-09-30",
-      "frequency": 2,
-      "day_count": "ACT/ACT ICMA",
-      "roll": "Unadjusted",
-      "eom": true
-    },
-    "market": {
-      "as_of": "2026-06-15",
-      "currency": "INR",
-      "curve": [
-        {
-          "date": "2036-06-15",
-          "zero_pct": "6.5"
+  "source": "QuantLib 1.40",
+  "cases": [
+    {
+      "case": "regular",
+      "input": {
+        "bond": {
+          "id": "AVR-31",
+          "name": "Averi Infrastructure",
+          "currency": "INR",
+          "face": "1000000",
+          "coupon_pct": "7.25",
+          "issue": "2024-09-30",
+          "maturity": "2031-09-30",
+          "frequency": 2,
+          "day_count": "ACT/ACT ICMA",
+          "roll": "Unadjusted",
+          "eom": true
+        },
+        "market": {
+          "as_of": "2026-06-15",
+          "currency": "INR",
+          "curve": [
+            {
+              "date": "2036-06-15",
+              "zero_pct": "6.5"
+            }
+          ],
+          "holidays": []
         }
-      ],
-      "holidays": [
-        "2026-12-25",
-        "2027-01-26",
-        "2027-08-16"
-      ]
-    },
-    "demand": [
-      {
-        "price": "96",
-        "quantity": "1380"
       },
-      {
-        "price": "98",
-        "quantity": "1310"
-      },
-      {
-        "price": "100",
-        "quantity": "1260"
-      },
-      {
-        "price": "102",
-        "quantity": "1205"
-      },
-      {
-        "price": "104",
-        "quantity": "1140"
+      "clean": 102.7987162167097,
+      "dirty": 104.30418069758403,
+      "accrued": 1.505464480874319,
+      "payments": {
+        "2026-09-30": 3.6249999999999893,
+        "2027-03-31": 3.6249999999999893,
+        "2027-09-30": 3.6249999999999893,
+        "2028-03-31": 3.6249999999999893,
+        "2028-09-30": 3.6249999999999893,
+        "2029-03-31": 3.6249999999999893,
+        "2029-09-30": 3.6249999999999893,
+        "2030-03-31": 3.6249999999999893,
+        "2030-09-30": 3.6249999999999893,
+        "2031-03-31": 3.6249999999999893,
+        "2031-09-30": 103.62499999999999
       }
-    ]
-  },
-  "clean": 102.7987162167097,
-  "dirty": 104.30418069758403,
-  "accrued": 1.505464480874319
+    },
+    {
+      "case": "short first coupon over leap day",
+      "input": {
+        "bond": {
+          "id": "AVR-31",
+          "name": "Averi Infrastructure",
+          "currency": "INR",
+          "face": "1000000",
+          "coupon_pct": "7.25",
+          "issue": "2024-02-10",
+          "maturity": "2025-09-30",
+          "frequency": 2,
+          "day_count": "ACT/ACT ICMA",
+          "roll": "Unadjusted",
+          "eom": true
+        },
+        "market": {
+          "as_of": "2024-03-01",
+          "currency": "INR",
+          "curve": [
+            {
+              "date": "2036-06-15",
+              "zero_pct": "6.5"
+            }
+          ],
+          "holidays": []
+        }
+      },
+      "clean": 100.94713954758794,
+      "dirty": 101.34331441097592,
+      "accrued": 0.39617486338798796,
+      "payments": {
+        "2024-03-31": 0.9904371584699367,
+        "2024-09-30": 3.6249999999999893,
+        "2025-03-31": 3.6249999999999893,
+        "2025-09-30": 103.62499999999999
+      }
+    },
+    {
+      "case": "holiday-delayed final payment",
+      "input": {
+        "bond": {
+          "id": "AVR-31",
+          "name": "Averi Infrastructure",
+          "currency": "INR",
+          "face": "1000000",
+          "coupon_pct": "7.25",
+          "issue": "2023-06-30",
+          "maturity": "2024-06-30",
+          "frequency": 2,
+          "day_count": "ACT/ACT ICMA",
+          "roll": "Following",
+          "eom": true
+        },
+        "market": {
+          "as_of": "2024-07-01",
+          "currency": "INR",
+          "curve": [
+            {
+              "date": "2036-06-15",
+              "zero_pct": "6.5"
+            }
+          ],
+          "holidays": [
+            "2024-07-01"
+          ]
+        }
+      },
+      "clean": 99.98154787592284,
+      "dirty": 103.60654787592283,
+      "accrued": 3.6249999999999893,
+      "payments": {
+        "2024-07-02": 103.62499999999999
+      }
+    },
+    {
+      "case": "settlement on coupon date",
+      "input": {
+        "bond": {
+          "id": "AVR-31",
+          "name": "Averi Infrastructure",
+          "currency": "INR",
+          "face": "1000000",
+          "coupon_pct": "7.25",
+          "issue": "2024-03-31",
+          "maturity": "2027-03-31",
+          "frequency": 2,
+          "day_count": "ACT/ACT ICMA",
+          "roll": "Unadjusted",
+          "eom": true
+        },
+        "market": {
+          "as_of": "2026-09-30",
+          "currency": "INR",
+          "curve": [
+            {
+              "date": "2036-06-15",
+              "zero_pct": "6.5"
+            }
+          ],
+          "holidays": []
+        }
+      },
+      "clean": 100.32025859186052,
+      "dirty": 100.32025859186052,
+      "accrued": 0.0,
+      "payments": {
+        "2027-03-31": 103.62499999999999
+      }
+    }
+  ]
 }

@@ -26,10 +26,23 @@ def flat(q, rate="0"):
 
 class Economics(unittest.TestCase):
     def test_quantlib_reference(self):
-        oracle = json.loads((ROOT / "tests/quantlib-1.40.json").read_text())
-        r = receipt(oracle["input"])["result"]
-        for k in ("clean", "accrued", "dirty"):
-            self.assertLess(abs(D(r[k]) - D(str(oracle[k]))), D("1e-11"))
+        fixtures = json.loads((ROOT / "tests/quantlib-1.40.json").read_text())
+        tolerance = D("1e-11")
+        for case in fixtures["cases"]:
+            with self.subTest(case=case["case"]):
+                result = receipt(case["input"])["result"]
+                for key in ("clean", "dirty", "accrued"):
+                    self.assertLess(
+                        abs(D(result[key]) - D(str(case[key]))), tolerance, key
+                    )
+                flows = result["flows"]
+                self.assertEqual(
+                    [flow["pay"] for flow in flows], list(case["payments"])
+                )
+                for flow in flows:
+                    payable = D(flow["coupon"]) + D(flow["principal"])
+                    expected = D(str(case["payments"][flow["pay"]]))
+                    self.assertLess(abs(payable - expected), tolerance)
 
     def test_zero_coupon_one_payment(self):
         q = flat(sample(), "6")
@@ -151,6 +164,20 @@ class Economics(unittest.TestCase):
 
 
 class Contract(unittest.TestCase):
+    def test_receipt_survives_reuse_of_nested_request(self):
+        request = sample()
+        first = receipt(request)
+        original = copy.deepcopy(first)
+        request["bond"]["coupon_pct"] = "5.75"
+        request["market"]["curve"][0]["zero_pct"] = "7.5"
+        request["market"]["holidays"].clear()
+        request["demand"][0]["quantity"] = "999"
+        second = receipt(request)
+        self.assertEqual(first, original)
+        self.assertNotEqual(second["sha256"], first["sha256"])
+        self.assertEqual(verify(first), original["sha256"])
+        self.assertEqual(verify(second), second["sha256"])
+
     def test_replay_and_concurrent_context_independence(self):
         q = sample()
         with localcontext() as ctx:

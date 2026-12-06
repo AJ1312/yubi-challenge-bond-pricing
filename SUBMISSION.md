@@ -1,13 +1,16 @@
 # Problem 1 — High-Precision Bond Pricing Engine
 
-**Candidate Name** — [Full name]  
-**Institution & Roll Identifier** — [College | Roll number]  
-**GitHub Repository Link** — [Candidate repository URL]  
-**Target Commit Hash** — `$Format:%H$`
+**Candidate Name** — Ajitesh Sharma
+
+**Institution & Roll Identifier** — Vellore Institute of Technology, Vellore | 23BCI0027
+
+**GitHub Repository Link** — [AJ1312/yubi-challenge-bond-pricing](https://github.com/AJ1312/yubi-challenge-bond-pricing)
+
+**Target Commit Hash** — [View the tested submission commit](https://github.com/AJ1312/yubi-challenge-bond-pricing/commit/submission-v1)
 
 ## 1. Problem definition
 
-Given a fixed-rate bullet bond and a dated market snapshot, determine what the buyer owes, which cash flows they receive, and how the price responds to rate changes. A second reviewer should be able to reproduce the quote and evaluate observed price elasticity of demand.
+What is a fixed-rate bond worth on its settlement date? The term sheet determines which coupon and principal payments the buyer will receive. Current market rates determine their present value. The engine must quote consistently across many bonds, show how prices respond to rate changes, and use observed prices and quantities to estimate how demand varies with price.
 
 ## 2. Solution approach and use case
 
@@ -32,15 +35,15 @@ The shared core uses 40-digit decimal arithmetic. Each book worker owns a bounde
 
 ## 5. Invariants, concurrency and edge conditions
 
-Each outstanding redemption appears once. Settlement-day flows are excluded. Tests reconcile cash-flow PVs, accrued, dirty and settlement value. They cover leap-day stubs, negative rates, delayed final payments, expired bonds, invalid curves, tampering and concurrent replay. Seeded randomized cases check shock monotonicity and batch parity. An independent QuantLib 1.40 fixture checks clean, dirty and accrued within 1e−11 per 100 on a matched convention set.
+Each outstanding redemption appears once. Settlement-day flows are excluded. Tests reconcile cash-flow PVs, accrued, dirty and settlement value. They cover leap-day stubs, negative rates, delayed final payments, expired bonds, invalid curves, tampering and concurrent replay. Seeded randomized cases check shock monotonicity and batch parity. Four independent QuantLib 1.40 cases check clean price, dirty price, accrued interest and payment amounts within 1e−11 per 100, plus exact payment dates. Each receipt owns a snapshot of its inputs so a caller can reuse the original request.
 
 ## 6. Empirical benchmarks and performance metrics
 
-CPython 3.12.14, Linux x86-64, AMD EPYC 7763, two-CPU quota, 8 GiB limit, one pricing process. Seed 1709 generates distinct bonds with six common curve pillars, mixed day counts and annual, semiannual or quarterly coupons. Five rounds of 500 rows yielded median throughput of 6,137 book quotes/s versus 2,815 with a fresh market per row. Book p50/p95/p99 were 93/529/932 μs. Detailed receipts reached 1,416/s. Timing excludes transport and file I/O. Raw rounds and reproduction commands accompany the source.
+CPython 3.12.14, Linux x86-64, AMD EPYC 7763, two-CPU quota, 8 GiB limit, one pricing process. Seed 1709 generates distinct bonds with six common curve pillars, mixed day counts and annual, semiannual or quarterly coupons. Five rounds of 500 rows yielded median throughput of 5,076 book quotes/s versus 2,063 with a fresh market per row. Book p50/p95/p99 were 112/668/1116 μs. Detailed receipts reached 1,164/s. Timing excludes transport and file I/O. Raw rounds and reproduction commands accompany the source.
 
 ## 7. Trade-offs and scalability limits
 
-Three rounds of 5,000 rows reached 11,626 book quotes/s on the same maturity range. More rows reuse the same dates. A separate profile spent 0.33 of 1.25 seconds in schedule construction. Repeated instruments could cache contractual schedules. Independent snapshots can shard across processes. Full receipts incur additional per-flow arithmetic and serialization. Long stubs, callable structures and live feed ingestion require explicit model extensions.
+Three rounds of 5,000 rows reached 9,430 book quotes/s on the same maturity range. More rows reuse the same dates. A separate profile spent 0.33 of 1.25 seconds in schedule construction. Repeated instruments could cache contractual schedules. Independent snapshots can shard across processes. Full receipts incur additional per-flow arithmetic and serialization. Long stubs, callable structures and live feed ingestion require explicit model extensions.
 
 ## 8. AI assistance audit log
 

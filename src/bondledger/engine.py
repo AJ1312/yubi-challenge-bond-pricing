@@ -1,5 +1,6 @@
 """Pure valuation entry point and independently replayable result envelope."""
 
+from copy import deepcopy
 from decimal import Context, Decimal as D, ROUND_HALF_EVEN, localcontext
 from hashlib import sha256
 import json
@@ -85,10 +86,11 @@ def value(bond, market, detail=True):
 
 def receipt(request):
     fields(request, ("bond", "market"), ("demand",))
+    snapshot = deepcopy(request)
     with localcontext(CONTEXT):
-        model = value(Bond.parse(request["bond"]), Market(request["market"]))
-        model["demand"] = demand.fit(request.get("demand", []))
-    envelope = {"model": MODEL, "input": request, "result": model}
+        model = value(Bond.parse(snapshot["bond"]), Market(snapshot["market"]))
+        model["demand"] = demand.fit(snapshot.get("demand", []))
+    envelope = {"model": MODEL, "input": snapshot, "result": model}
     return {**envelope, "sha256": digest(envelope)}
 
 

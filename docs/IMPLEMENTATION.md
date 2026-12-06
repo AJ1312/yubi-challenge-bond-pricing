@@ -10,7 +10,7 @@ Problem 1 rewards correctness that a reviewer can check from first principles. L
 | --- | --- | --- |
 | 1. Define the contract | Typed bond and bounded, dated curve schema. Decimal strings preserve source precision. | Change a frequency to 3, repeat a curve date or leave the last payment uncovered. The request must fail with an explanation. |
 | 2. Establish cash-flow ownership | Maturity-anchored schedules, short first stub, selectable end-of-month behavior, supplied holidays and settlement rules. | Inspect the leap-year and delayed final coupon fixtures. The payment date can move while the coupon fraction stays fixed. |
-| 3. Price and reconcile | Discounted ledger, settlement amount, accrued, duration, DV01 and shocks. | Sum the ledger, compare the independent QuantLib fixture, then check DV01 against a central difference. |
+| 3. Price and reconcile | Discounted ledger, settlement amount, accrued, duration, DV01 and shocks. | Sum the ledger, compare the four independent QuantLib cases, then check DV01 against a central difference. |
 | 4. Preserve evidence | Versioned canonical receipt and deterministic replay. | Export, edit one field and verify. The verifier must reject it even when the altered field is a descriptive bond name. |
 | 5. Support user workflows | Shared calculation behind a browser desk, API and streaming CLI. Observed demand has its own model. | Change terms, reprice, verify a saved quote, then feed a bad record between two valid book records. |
 | 6. Establish performance | Bounded per-snapshot cache, quote-only batch mode and reproducible benchmark. | Run the same seeded workload against fresh and reused snapshots. Compare equivalent outputs before comparing throughput. |

@@ -4,6 +4,10 @@ A fixed-income valuation desk for **Yubi Problem 1 — High-Precision Bond Prici
 
 A trader sees a clean price. A reviewer can download the same quote and reconstruct every payment behind it. Each receipt contains the original term sheet, dated market curve, holiday calendar, optional demand observations, model version, cash flows, risk figures and a SHA-256 fingerprint. Replay computes the valuation again and compares the entire envelope. A hash establishes consistency with the supplied inputs. Authenticating who supplied a curve would require signed market snapshots.
 
+## A quote in three numbers
+
+On 15 June 2026, a buyer of the sample Averi Infrastructure bond is entitled to 11 future payments. For every ₹100 of face value, those payments are worth **₹104.1327** at settlement (the dirty price). The seller has earned **₹1.5055** in interest since the last coupon date. Subtracting that interest gives the quoted **clean price of ₹102.6272**. The buyer pays the dirty price. Open the cash-flow schedule to see how each payment contributes. [Sample term sheet and market curve](examples/case-1.json)
+
 ## Run the evaluation
 
 From the directory containing this README, run:
@@ -81,16 +85,18 @@ Supported dates span 1900–2200, with a maximum term of 100 years. Market input
 | `market.py` | Validated market snapshot, pillar search and a bounded 4,096-date discount cache |
 | `engine.py`, `demand.py` | Valuation, risk, demand fit, book pricing, receipt and replay |
 | `server.py`, `web/`, `__main__.py` | HTTP, browser and CLI adapters over the same calculation |
-| `examples/`, `tests/`, `scripts/` | Synthetic inputs, invariant suite, independent oracle fixture and benchmark runners |
+| `examples/`, `tests/`, `scripts/` | Synthetic inputs, invariant suite, independent reference cases and benchmark runners |
 
 `make test` runs financial, validation, concurrency, CLI and HTTP tests. `make bench` runs the 500-row benchmark. See [the implementation plan](docs/IMPLEMENTATION.md) for acceptance criteria, scale measurements and extension sequencing. See [the technical report](SUBMISSION.md) for the assignment write-up.
 
 ### References
 
-QuantLib's separation of discounting and settlement entitlement informed the valuation boundary. The included clean/dirty/accrued reference values were generated independently with QuantLib 1.40. The optional generator is `scripts/quantlib_reference.py`. QuantLib is unnecessary for normal execution. [QuantLib discounting bond engine](https://github.com/lballabio/QuantLib/blob/master/ql/pricingengines/bond/discountingbondengine.cpp)
+QuantLib's separation of discounting and settlement entitlement informed the valuation boundary. Four reference cases generated with QuantLib 1.40 check clean price, dirty price, accrued interest, payment dates and amounts. They cover a regular bond, a short first coupon spanning leap day, a final payment delayed by a weekend and holiday, and settlement on a coupon date. The optional generator is `scripts/quantlib_reference.py`. QuantLib is unnecessary for normal execution. [QuantLib discounting bond engine](https://github.com/lballabio/QuantLib/blob/master/ql/pricingengines/bond/discountingbondengine.cpp)
 
 The day-count implementation follows the published ICMA, ACT/365F and European 30/360 descriptions. [OpenGamma Strata day counts](https://strata.opengamma.io/day_counts/)
 
 ### Submission handoff
 
-Fill in the candidate, institution, roll number and GitHub URL in `SUBMISSION.md` before freezing your own submission. `git rev-parse HEAD` prints the revision to give the coordinator. Git expands the report's target-hash marker when you run `git archive` on a commit. This avoids editing the report after the freeze. The delivered ZIP also includes a Git bundle alongside the readable source tree. To preserve its original revision locally, run `git clone ledgerline.bundle my-ledgerline` from the extracted directory.
+The [submission report](SUBMISSION.md) identifies the candidate and links to the tested code revision. The tag `submission-v1` points to that revision. Run `git rev-parse 'submission-v1^{commit}'` to obtain the full SHA for the coordinator. A subsequent report-only commit records that SHA in plain text on GitHub.
+
+If you downloaded the source ZIP, extract it and run `git clone ledgerline.bundle my-ledgerline` to recover the repository and its submission tag.

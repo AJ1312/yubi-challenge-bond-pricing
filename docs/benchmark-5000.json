@@ -6,43 +6,43 @@
       "mode": "fresh",
       "rows_per_round": 5000,
       "rounds": 3,
-      "median_quotes_s": 2619.1,
+      "median_quotes_s": 2051.8,
       "round_rates": [
-        2531.0,
-        2707.3,
-        2619.1
+        1949.7,
+        2051.8,
+        2293.9
       ],
-      "p50_us": 280.2,
-      "p95_us": 932.8,
-      "p99_us": 1476.9
+      "p50_us": 350.1,
+      "p95_us": 1187.9,
+      "p99_us": 1644.0
     },
     {
       "mode": "book",
       "rows_per_round": 5000,
       "rounds": 3,
-      "median_quotes_s": 11625.7,
+      "median_quotes_s": 9429.6,
       "round_rates": [
-        11625.7,
-        11044.6,
-        11707.3
+        9429.6,
+        8527.8,
+        9654.1
       ],
-      "p50_us": 58.3,
-      "p95_us": 227.4,
-      "p99_us": 465.1
+      "p50_us": 64.1,
+      "p95_us": 307.5,
+      "p99_us": 681.6
     },
     {
       "mode": "receipt",
       "rows_per_round": 5000,
       "rounds": 3,
-      "median_quotes_s": 1433.6,
+      "median_quotes_s": 1174.6,
       "round_rates": [
-        1433.6,
-        1446.0,
-        1259.2
+        1174.6,
+        1156.3,
+        1175.7
       ],
-      "p50_us": 538.1,
-      "p95_us": 1767.2,
-      "p99_us": 2651.1
+      "p50_us": 658.8,
+      "p95_us": 2073.1,
+      "p99_us": 3023.5
     }
   ]
 }
