@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183d34" />
+    <title>Ledgerline · Valuation desk</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell nav">
+        <a href="/" class="brand"
+          ><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i
+          >Ledgerline</a
+        ><span class="navrule"></span><span class="navname">Fixed income</span
+        ><button class="navlink" id="guide">Model notes</button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="pagehead">
+        <div>
+          <h1>Valuation desk</h1>
+          <p>Inspect a bond, stress its price, and replay the calculation.</p>
+        </div>
+        <div class="actions">
+          <button id="verifyOpen">Verify receipt</button
+          ><button class="primary" id="download">
+            Export receipt <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div class="selector">
+        <label for="bonds">Instrument</label
+        ><select id="bonds" aria-label="Instrument"></select
+        ><button class="textbtn" id="terms">Edit terms</button
+        ><span class="asof" id="asof"></span>
+      </div>
+      <div class="overview">
+        <section class="quote">
+          <div class="quote-head">
+            <span class="overline">CLEAN PRICE</span
+            ><span class="denom">PER 100 FACE</span>
+          </div>
+          <strong id="clean">—</strong>
+          <div id="quoteName"></div>
+          <div class="quotefoot">
+            <div><small>Dirty price</small><b id="dirty">—</b></div>
+            <div><small>Accrued interest</small><b id="accrued">—</b></div>
+          </div>
+        </section>
+        <section class="panel chartbox">
+          <div class="cardhead">
+            <div>
+              <div class="overline">MARKET DATA</div>
+              <h2>Discount curve</h2>
+            </div>
+            <button id="marketEdit" class="textbtn">Edit snapshot</button>
+          </div>
+          <div class="chartlegend"><i></i> Continuous zero rate (%)</div>
+          <canvas
+            id="curveChart"
+            role="img"
+            aria-label="Zero rates by calendar year. Exact data available in Edit snapshot."
+          ></canvas>
+        </section>
+      </div>
+      <div class="metrics">
+        <div><small>Settlement value</small><strong id="value">—</strong></div>
+        <div>
+          <small>Effective duration</small><strong id="duration">—</strong>
+        </div>
+        <div>
+          <small>DV01 <em>/ 100 face</em></small
+          ><strong id="dv01">—</strong>
+        </div>
+        <div>
+          <small>Remaining payments</small><strong id="payments">—</strong>
+        </div>
+      </div>
+      <div class="detail">
+        <section class="panel detailmain">
+          <nav class="tabs" aria-label="Valuation details">
+            <button data-tab="flows" aria-pressed="true">Cash flows</button
+            ><button data-tab="risk" aria-pressed="false">Rate shocks</button
+            ><button data-tab="demand" aria-pressed="false">Demand</button>
+          </nav>
+          <div id="detailContent"></div>
+        </section>
+        <aside class="panel proof">
+          <div class="overline"><i class="seal">✓</i> VALUATION RECORD</div>
+          <h2>Pricing receipt</h2>
+          <p>
+            Recreate this quote from its original terms, curve and cash flows.
+          </p>
+          <dl>
+            <dt>Model</dt>
+            <dd>Fixed rate · v1</dd>
+            <dt>Precision</dt>
+            <dd>40 digits</dd>
+            <dt>Fingerprint</dt>
+            <dd id="fingerprint" class="hash"></dd>
+          </dl>
+          <button id="replay">
+            Replay this receipt <span aria-hidden="true">↻</span>
+          </button>
+          <p id="proofStatus" role="status"></p>
+        </aside>
+      </div>
+      <footer>
+        <span>Ledgerline</span
+        ><span>Fixed-income research desk · Synthetic sample data</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog" class="dialoghead">
+        <h2 id="modalTitle"></h2>
+        <button aria-label="Close dialog">×</button>
+      </form>
+      <div id="modalBody"></div>
+    </dialog>
+    <input type="file" id="file" accept=".json,application/json" hidden />
+  </body>
+</html>

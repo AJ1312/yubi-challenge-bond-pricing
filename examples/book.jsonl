@@ -1,0 +1,3 @@
+{"id": "AVR-31", "name": "Averi Infrastructure", "currency": "INR", "face": "1000000", "coupon_pct": "7.25", "issue": "2024-09-30", "maturity": "2031-09-30", "frequency": 2, "day_count": "ACT/ACT ICMA", "roll": "Following", "eom": true}
+{"id": "NTH-29", "name": "Northline Energy", "currency": "INR", "face": "1000000", "coupon_pct": "6.80", "issue": "2025-03-17", "maturity": "2029-02-28", "frequency": 4, "day_count": "30E/360", "roll": "Following", "eom": true}
+{"id": "KST-33", "name": "Kestrel Finance", "currency": "INR", "face": "1000000", "coupon_pct": "0", "issue": "2026-01-05", "maturity": "2033-01-05", "frequency": 1, "day_count": "ACT/365F", "roll": "Unadjusted", "eom": false}

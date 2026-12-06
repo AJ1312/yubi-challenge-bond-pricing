@@ -1,0 +1,54 @@
+{
+  "python": "3.12.14",
+  "seed": 1709,
+  "results": [
+    {
+      "mode": "fresh",
+      "rows_per_round": 500,
+      "rounds": 5,
+      "median_quotes_s": 2814.8,
+      "round_rates": [
+        2814.8,
+        2894.5,
+        2555.4,
+        2890.8,
+        2658.7
+      ],
+      "p50_us": 271.6,
+      "p95_us": 898.1,
+      "p99_us": 1273.8
+    },
+    {
+      "mode": "book",
+      "rows_per_round": 500,
+      "rounds": 5,
+      "median_quotes_s": 6137.4,
+      "round_rates": [
+        6452.1,
+        5819.3,
+        6137.4,
+        5499.7,
+        6280.2
+      ],
+      "p50_us": 92.5,
+      "p95_us": 528.7,
+      "p99_us": 932.4
+    },
+    {
+      "mode": "receipt",
+      "rows_per_round": 500,
+      "rounds": 5,
+      "median_quotes_s": 1415.5,
+      "round_rates": [
+        1479.1,
+        1493.9,
+        1415.5,
+        1326.7,
+        1396.9
+      ],
+      "p50_us": 527.4,
+      "p95_us": 1772.3,
+      "p99_us": 2588.9
+    }
+  ]
+}

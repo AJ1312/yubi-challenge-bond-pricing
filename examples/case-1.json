@@ -1,0 +1,72 @@
+{
+  "bond": {
+    "id": "AVR-31",
+    "name": "Averi Infrastructure",
+    "currency": "INR",
+    "face": "1000000",
+    "coupon_pct": "7.25",
+    "issue": "2024-09-30",
+    "maturity": "2031-09-30",
+    "frequency": 2,
+    "day_count": "ACT/ACT ICMA",
+    "roll": "Following",
+    "eom": true
+  },
+  "market": {
+    "as_of": "2026-06-15",
+    "currency": "INR",
+    "curve": [
+      {
+        "date": "2026-12-15",
+        "zero_pct": "5.86"
+      },
+      {
+        "date": "2027-06-15",
+        "zero_pct": "6.04"
+      },
+      {
+        "date": "2029-06-15",
+        "zero_pct": "6.31"
+      },
+      {
+        "date": "2031-06-15",
+        "zero_pct": "6.55"
+      },
+      {
+        "date": "2036-06-15",
+        "zero_pct": "6.73"
+      },
+      {
+        "date": "2046-06-15",
+        "zero_pct": "6.89"
+      }
+    ],
+    "holidays": [
+      "2026-12-25",
+      "2027-01-26",
+      "2027-08-16"
+    ]
+  },
+  "demand": [
+    {
+      "price": "96",
+      "quantity": "1380"
+    },
+    {
+      "price": "98",
+      "quantity": "1310"
+    },
+    {
+      "price": "100",
+      "quantity": "1260"
+    },
+    {
+      "price": "102",
+      "quantity": "1205"
+    },
+    {
+      "price": "104",
+      "quantity": "1140"
+    }
+  ]
+}

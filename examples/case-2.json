@@ -1,0 +1,64 @@
+{
+  "bond": {
+    "id": "NTH-29",
+    "name": "Northline Energy",
+    "currency": "INR",
+    "face": "1000000",
+    "coupon_pct": "6.80",
+    "issue": "2025-03-17",
+    "maturity": "2029-02-28",
+    "frequency": 4,
+    "day_count": "30E/360",
+    "roll": "Following",
+    "eom": true
+  },
+  "market": {
+    "as_of": "2026-06-15",
+    "currency": "INR",
+    "curve": [
+      {
+        "date": "2026-12-15",
+        "zero_pct": "5.86"
+      },
+      {
+        "date": "2027-06-15",
+        "zero_pct": "6.04"
+      },
+      {
+        "date": "2029-06-15",
+        "zero_pct": "6.31"
+      },
+      {
+        "date": "2031-06-15",
+        "zero_pct": "6.55"
+      },
+      {
+        "date": "2036-06-15",
+        "zero_pct": "6.73"
+      },
+      {
+        "date": "2046-06-15",
+        "zero_pct": "6.89"
+      }
+    ],
+    "holidays": [
+      "2026-12-25",
+      "2027-01-26",
+      "2027-08-16"
+    ]
+  },
+  "demand": [
+    {
+      "price": "98",
+      "quantity": "940"
+    },
+    {
+      "price": "100",
+      "quantity": "850"
+    },
+    {
+      "price": "102",
+      "quantity": "820"
+    }
+  ]
+}

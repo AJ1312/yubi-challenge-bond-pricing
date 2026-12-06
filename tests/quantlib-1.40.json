@@ -1,0 +1,58 @@
+{
+  "source": "QuantLib 1.40 / DiscountingBondEngine",
+  "input": {
+    "bond": {
+      "id": "AVR-31",
+      "name": "Averi Infrastructure",
+      "currency": "INR",
+      "face": "1000000",
+      "coupon_pct": "7.25",
+      "issue": "2024-09-30",
+      "maturity": "2031-09-30",
+      "frequency": 2,
+      "day_count": "ACT/ACT ICMA",
+      "roll": "Unadjusted",
+      "eom": true
+    },
+    "market": {
+      "as_of": "2026-06-15",
+      "currency": "INR",
+      "curve": [
+        {
+          "date": "2036-06-15",
+          "zero_pct": "6.5"
+        }
+      ],
+      "holidays": [
+        "2026-12-25",
+        "2027-01-26",
+        "2027-08-16"
+      ]
+    },
+    "demand": [
+      {
+        "price": "96",
+        "quantity": "1380"
+      },
+      {
+        "price": "98",
+        "quantity": "1310"
+      },
+      {
+        "price": "100",
+        "quantity": "1260"
+      },
+      {
+        "price": "102",
+        "quantity": "1205"
+      },
+      {
+        "price": "104",
+        "quantity": "1140"
+      }
+    ]
+  },
+  "clean": 102.7987162167097,
+  "dirty": 104.30418069758403,
+  "accrued": 1.505464480874319
+}
